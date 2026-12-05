@@ -191,14 +191,14 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GH_PAT }} # PAT so the PR starts CI and the reviewer
       - uses: ./.github/actions/setup-render
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Git identity
         run: |
           git config user.name "roomba-agent[bot]"
           git config user.email "roomba-agent@users.noreply.github.com"
-      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+      - uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412 # v1
         with:
           claude_code_oauth_token: ${{ secrets[needs.pick.outputs.secret] }} # the owner's own token
           github_token: ${{ secrets.GH_PAT }}
